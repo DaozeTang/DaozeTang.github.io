@@ -12,7 +12,6 @@
             {% if item.data.cover %}
             <div class="cart__screen">
                 <img src="{{ item.data.cover }}" alt="Figure from {{ item.data.title }}" loading="lazy" decoding="async">
-                <span class="cart__fig" aria-hidden="true">FIG.{% if pubNo %}{% if pubNo < 10 %}0{% endif %}{{ pubNo }}{% else %}01{% endif %}</span>
             </div>
             {% else %}
             <div class="cart__placeholder"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg></div>

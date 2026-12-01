@@ -53,8 +53,8 @@ body text and micro labels clear WCAG AA in both themes.
 **Type.** `Silkscreen` (8px grid) for display and controls, `Cubic 11`
 (12px grid) for CJK display and headings, `Noto Sans SC` for body copy,
 `VT323` for oversized readouts and indices, and mono for micro labels. Sizes
-stay on each face's native grid — the hero name is set at 104 / 88 / 80 / 72 /
-44px rather than a fluid interpolation, so the pixel glyphs stay crisp.
+stay on each face's native grid — the hero name is set at 72 / 56 / 40 /
+32px rather than a fluid interpolation, so the pixel glyphs stay crisp.
 
 **Signature art.** The hero is a live false-colour orthomosaic painted by
 `src/scripts/pixel-scene.js` at 8 fps: furrowed plots, a canal, a farmstead,

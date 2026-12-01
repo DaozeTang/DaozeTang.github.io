@@ -22,8 +22,10 @@ short_bio: >-
   Hello! I am Daoze Tang, a Master's student in Computer Science and Technology at <a href="https://www.cau.edu.cn/" target="_blank" rel="noopener"><b>China Agricultural University</b></a>, advised by <a href="https://faculty.cau.edu.cn/lx_7543/list.htm" target="_blank" rel="noopener"><b>Prof. Xiang Li</b></a>.
   </p>
   <p>
-  My research spans Computer Science broadly, centering on <b>Computer Vision</b>—and Object Detection in particular—where I build efficient algorithms and robust visual recognition systems.
+  My research spans Computer Science broadly, centering on <b>Computer Vision</b>—and <b>Object Detection</b> in particular—where I build efficient algorithms and robust visual recognition systems.
   </p>
+
+bio_details: >-
   <p>
   Beyond my own research, I founded and lead a student research group that mentors motivated peers and fields teams for academic competitions.
   </p>

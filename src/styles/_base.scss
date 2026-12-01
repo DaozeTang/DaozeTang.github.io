@@ -32,8 +32,7 @@ body {
     min-height: 100vh;
     background-color: var(--bg);
     background-image:
-        radial-gradient(90% 62% at 8% -12%, var(--accent-softer), transparent 68%),
-        radial-gradient(70% 48% at 96% -8%, var(--coral-soft), transparent 72%);
+        radial-gradient(90% 50% at 8% -14%, var(--accent-softer), transparent 72%);
     background-repeat: no-repeat;
     color: var(--ink-2);
     font-family: var(--f-body);
@@ -203,14 +202,15 @@ mark {
     pointer-events: none;
 }
 
-/* 4px control points, like the registration marks on an orthomosaic. */
+/* Faint control points echo the registration marks on an orthomosaic. */
 .stage__dots {
     position: absolute;
     inset: 0;
     background-image: radial-gradient(var(--px-dot) 1px, transparent 1px);
-    background-size: 4px 4px;
+    background-size: 8px 8px;
     background-position: 0 0;
-    opacity: 0.85;
+    mask-image: linear-gradient(to bottom, black, transparent 680px);
+    opacity: 0.48;
 }
 
 /* A slow false-colour glow hanging off the top corners. */
@@ -221,10 +221,10 @@ mark {
     background:
         radial-gradient(46% 58% at 18% 0%, var(--accent-softer) 0 30%, transparent 72%),
         radial-gradient(40% 46% at 84% 4%, var(--coral-soft) 0 24%, transparent 70%);
-    opacity: 0.9;
+    opacity: 0.42;
 }
 
-/* 1px scanlines on a 4px pitch — visible, never noisy. */
+/* Leave the stronger scanline treatment to the image plates. */
 .stage__scan {
     position: absolute;
     inset: 0;
@@ -233,7 +233,7 @@ mark {
         var(--px-scan) 0 1px,
         transparent 1px 4px
     );
-    opacity: 0.55;
+    opacity: 0.18;
 }
 
 .stage::after {
@@ -267,7 +267,7 @@ mark {
 
 .main {
     display: block;
-    padding: var(--s-9) 0 var(--s-11);
+    padding: var(--s-8) 0 var(--s-11);
 }
 
 .main--flush {

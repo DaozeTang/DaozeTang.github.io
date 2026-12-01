@@ -429,7 +429,11 @@
 
 @media (max-width: 720px) {
     .main {
-        padding: var(--s-8) 0 var(--s-10);
+        padding: var(--s-5) 0 var(--s-10);
+    }
+
+    .main--flush {
+        padding-top: 0;
     }
 
     .sec-head {
