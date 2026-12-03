@@ -1,23 +1,7 @@
-<footer class="footer" id="site-footer">
-    <div class="shell">
-        <div class="footer__edge">end of line</div>
-        <div class="footer__hud panel">
-            <div class="footer__leds" aria-hidden="true">
-                <span class="led led--blink"></span>
-                <span class="led led--gold"></span>
-                <span class="led led--coral"></span>
-            </div>
-            <div class="footer__note">{{ display.footer_text }}</div>
-            <div class="footer__meta">
-                <span>&copy; 2022&ndash;{{ "now" | date: "%Y" }} {{ profile.primary_name }}</span>
-                <span class="footer__sep">&#9670;</span>
-                <span>Updated {{ "now" | date: "%b %Y" }}</span>
-                <span class="footer__sep">&#9670;</span>
-                <span class="footer__clock" id="footer-clock" aria-hidden="true">--:--:--</span>
-                <span class="footer__sep">&#9670;</span>
-                <a href="{{ profile.blog }}">Blog</a>
-                <a href="/sitemap.xml">Sitemap</a>
-            </div>
-        </div>
-    </div>
-</footer>
+<footer class="footer" id="site-footer"><div class="shell">
+  <div class="foot-row"><a class="brand" href="/"><svg aria-hidden="true" class="brand-mark"><use href="#i-sprig"></use></svg>{{ profile.navbar_name }}</a>
+    <nav aria-label="Footer"><a href="{{ profile.blog }}">Personal blog</a><a href="/sitemap.xml">Sitemap</a><a href="#site-header">Back to top <svg class="ico" aria-hidden="true"><use href="#i-up"></use></svg></a></nav>
+  </div>
+  <div class="foot-fine"><span>© 2022–{{ "now" | date: "%Y" }} {{ profile.primary_name }}</span><span>Updated {{ "now" | date: "%B %Y" }}</span></div>
+  {% if display.footer_text %}<small class="foot-note">{{ display.footer_text }}</small>{% endif %}
+</div></footer>

@@ -6,7 +6,7 @@ venue: "Scientific Reports"
 semantic_scholar_id: a8ff80e9762384cf55e05e65610458c0a05fd41a
 cover: /assets/images/covers/GOOD-Net.png
 authors:
-  - <b>Daoze Tang*</b>
+  - Daoze Tang*
   - Shuyun Tang*
   - Yalin Wang
   - Shaoyun Guan#

@@ -1,42 +1,11 @@
 <header class="masthead" id="site-header">
-    <div class="shell masthead__inner">
-        <a class="brand" href="/" aria-label="{{ profile.primary_name }} — home">
-            <span class="brand__mark" aria-hidden="true">
-                <svg class="ico" viewBox="0 0 24 24"><use href="#i-prompt"></use></svg>
-            </span>
-            <span class="brand__text">DZT<span class="brand__dot">.</span></span>
-            <span class="brand__tag">LAB</span>
-        </a>
-
-        <nav class="nav" id="site-nav" aria-label="Main navigation">
-            {% for item in navigation.pages %}
-            <a class="nav__link {% if item.name == navTitle %}is-active{% endif %}" href="{{ item.url }}"{% if item.name == navTitle %} aria-current="page"{% endif %}>{{ item.name }}</a>
-            {% endfor %}
-            <a class="nav__link nav__ext" href="{{ profile.blog }}" target="_blank" rel="noopener">Blog<svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
-        </nav>
-
-        <div class="masthead__tools">
-            <button class="iconbtn" type="button" id="theme-toggle" aria-label="Change color theme">
-                <svg class="ico" aria-hidden="true">
-                    <use class="theme-icon theme-icon--light" href="#i-sun"></use>
-                    <use class="theme-icon theme-icon--dark" href="#i-moon"></use>
-                    <use class="theme-icon theme-icon--system" href="#i-monitor"></use>
-                </svg>
-            </button>
-            <button class="iconbtn nav-burger" type="button" id="nav-burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-drawer">
-                <svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg>
-            </button>
-        </div>
-    </div>
-
-    <div class="scrollline" aria-hidden="true"><span class="scrollline__fill" id="scroll-fill"></span></div>
-
-    <div class="nav-drawer" id="nav-drawer" hidden>
-        <div class="shell nav-drawer__inner">
-            {% for item in navigation.pages %}
-            <a class="nav__link {% if item.name == navTitle %}is-active{% endif %}" href="{{ item.url }}">{{ item.name }}</a>
-            {% endfor %}
-            <a class="nav__link nav__ext" href="{{ profile.blog }}" target="_blank" rel="noopener">Blog<svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
-        </div>
-    </div>
+  <div class="shell masthead-inner">
+    <a class="brand" href="/" aria-label="{{ profile.primary_name }} — home"><svg aria-hidden="true" class="brand-mark"><use href="#i-sprig"></use></svg><span>{{ profile.navbar_name }}</span></a>
+    <button class="tool menu-toggle" id="nav-burger" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      {% for item in navigation.pages %}<a href="{{ item.url }}"{% if item.name == navTitle %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
+      <a href="{{ profile.blog }}">Blog <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
+    </nav>
+    <button class="tool theme-toggle" id="theme-toggle" aria-label="Change theme" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+  </div>
 </header>

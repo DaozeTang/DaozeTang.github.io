@@ -1,39 +1,7 @@
 ---
-layout: prompt.liquid
-title: 404 - Page Not Found
+layout: base.liquid
+title: Page not found
 permalink: /404.html
 noindex: true
 ---
-<div class="lost">
-    <div class="lost__bar">
-        <span class="led led--coral led--blink" aria-hidden="true"></span>
-        <span>CH.404</span>
-        <span class="lost__bar-tag">detector idle</span>
-        <span class="lost__bar-r">0 hits</span>
-    </div>
-
-    <div class="lost__field">
-        <div class="lost__box">
-            <span class="lost__tag">Nothing detected</span>
-            <h1 class="lost__code">404<span>.</span></h1>
-            <span class="lost__cap">Page not found</span>
-        </div>
-    </div>
-
-    <div class="lost__copy">
-        <p class="lost__text">The requested page could not be found &mdash; it may have moved, or never existed.</p>
-        <p class="lost__log">&gt; GET /this/page HTTP/1.1<br>&gt; 404 &mdash; nothing here but static</p>
-    </div>
-
-    <div class="lost__actions">
-        <a class="btn btn--accent" href="/"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg>Back to homepage</a>
-        <a class="btn" href="/publications/"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg>Publications</a>
-    </div>
-
-    <nav class="lost__links" aria-label="Site sections">
-        <a href="/projects/">Projects</a>
-        <a href="/registrations/">Registrations</a>
-        <a href="/collaborators/">Collaborators</a>
-        <a href="https://blog.dztang.net/">Blog</a>
-    </nav>
-</div>
+<section class="shell lost"><div><h1>Page not found.</h1><p>Error 404 · The page may have moved, or the link may be incorrect.</p><a class="contact-primary" href="/">Back to homepage <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div><img src="/assets/field/bloom.svg" width="220" height="330" alt=""></section>

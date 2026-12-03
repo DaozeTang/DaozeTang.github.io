@@ -1,7 +1,6 @@
 {%- comment -%}
-    Publication author list. Front matter wraps the site owner in <b>, and
-    appends "*" for equal contribution and "#" for the corresponding author.
-    Both suffixes are stripped before comparing against profile.primary_name.
+    Author names may end in "*" for equal contribution, "#" for the corresponding
+    author, or both. Highlight the site owner by name, ignoring these markers.
 {%- endcomment -%}
 
 {%- assign has_eq_contrib = false -%}
@@ -31,7 +30,7 @@
     {%- endif -%}
 
     {%- assign display_name = name | append: mark -%}
-    <span class="author{% if name == profile.primary_name %} me{% endif %}">{{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}</span>
+    <span{% if name == profile.primary_name %} class="me"{% endif %}>{{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}</span>
 {%- endfor -%}
 
 {%- if has_eq_contrib or has_corresponding %}

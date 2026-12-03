@@ -1,34 +1,6 @@
-{% assign newsLimit = display.homepage.num_news | default: 999 %}
-{% assign shown = 0 %}
-
-<section class="sec" id="news">
-    <header class="sec-head">
-        <span class="sec-head__no" aria-hidden="true">01</span>
-        <h2 class="sec-head__title">Quest log<span class="sec-head__dot">.</span></h2>
-        <span class="sec-head__rule" aria-hidden="true"></span>
-        <div class="sec-head__aside">
-            <span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"></use></svg>{{ collections.news.size }} entries</span>
-        </div>
-    </header>
-
-    <ol class="log">
-        {% for group in collections.newsByYear %}
-        {% if shown < newsLimit %}
-        <li class="log__year" aria-hidden="true">{{ group.year }}</li>
-        {% endif %}
-        {% for item in group.items %}
-        {% if shown < newsLimit %}
-        <li class="log__item">
-            <time class="log__date" datetime="{{ item.date | date: '%Y-%m-%d' }}" aria-label="{{ item.date | date: '%B %-d, %Y' }}">{{ item.date | date: "%b %d" }}</time>
-            <span class="log__dot" aria-hidden="true"></span>
-            <span class="log__text">
-                {{ item.data.title }}
-                {%- if item.data.badge %} <span class="chip chip--soft">{{ item.data.badge }}</span>{% endif %}
-            </span>
-        </li>
-        {% assign shown = shown | plus: 1 %}
-        {% endif %}
-        {% endfor %}
-        {% endfor %}
-    </ol>
+<section class="home-section journal shell" id="news" aria-labelledby="news-title">
+  <div class="section-heading"><h2 id="news-title">Recent news</h2><span class="section-detail">{{ collections.news.size }} entries</span></div>
+  <ol class="news-list">{% for item in collections.news limit:display.homepage.num_news %}
+    <li><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time><div>{{ item.data.title }}{% if item.data.badge %}<small>{{ item.data.badge }}</small>{% endif %}</div></li>
+  {% endfor %}</ol>
 </section>

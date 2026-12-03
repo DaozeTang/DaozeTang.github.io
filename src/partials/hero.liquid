@@ -1,133 +1,23 @@
 <section class="hero" id="about" aria-labelledby="hero-name">
-    <div class="hero__grid">
-        <div class="hero__intro">
-            <h1 class="hero__name" id="hero-name">{{ profile.primary_name }}<span class="hero__dot" aria-hidden="true">.</span></h1>
-
-            {% if profile.secondary_name and profile.secondary_name != "" %}
-            <p class="hero__role">{{ profile.secondary_name }}</p>
-            {% endif %}
-
-            <div class="hero__lead prose">
-                {{ profile.short_bio }}
-            </div>
-
-            <nav class="hero__actions" aria-label="Contact and profiles">
-                {% for item in social %}
-                {% assign value = profile[item.key] %}
-                {% if value and value != "" %}
-                {% if item.encode %}
-                {% capture href %}mailto:{{ value | encodeEmail }}{% endcapture %}
-                {% else %}
-                {% assign value_head = value | slice: 0, 4 %}
-                {% if value_head == "http" %}
-                {% assign href = value %}
-                {% else %}
-                {% assign href = item.url | replace: "{value}", value %}
-                {% endif %}
-                {% endif %}
-                {% case item.key %}
-                {% when "email" %}{% assign iconName = "mail" %}
-                {% when "gscholar" %}{% assign iconName = "book" %}
-                {% when "github" %}{% assign iconName = "github" %}
-                {% when "orcid" %}{% assign iconName = "link" %}
-                {% when "blog" %}{% assign iconName = "globe" %}
-                {% when "linkedin" %}{% assign iconName = "linkedin" %}
-                {% when "twitter" %}{% assign iconName = "x" %}
-                {% else %}{% assign iconName = "link" %}
-                {% endcase %}
-                <a class="btn btn--sm{% if item.primary or item.key == "email" %} btn--accent{% endif %}" href="{{ href }}"{% unless item.encode %} target="_blank" rel="noopener"{% endunless %}>
-                    <svg class="ico" aria-hidden="true"><use href="#i-{{ iconName }}"></use></svg>{{ item.label }}
-                </a>
-                {% endif %}
-                {% endfor %}
-            </nav>
-
-            <ul class="hero__positions" aria-label="Academic positions">
-                {% for position in profile.positions %}
-                <li class="hero__position">
-                    {% if position.logo %}<img class="px-img" src="{{ position.logo }}" alt="" width="16" height="16">{% endif %}
-                    {{ position.name }}
-                </li>
-                {% endfor %}
-            </ul>
-
-            {% if profile.bio_details and profile.bio_details != "" %}
-            <details class="hero__details">
-                <summary>More about my background</summary>
-                <div class="hero__bio prose prose--tight">
-                    {{ profile.bio_details }}
-                </div>
-            </details>
-            {% endif %}
-        </div>
-
-        <aside class="hero__side" aria-label="Survey scene and profile readouts">
-            <figure class="hero__scene">
-                <figcaption class="hero__scene-caption">Simulated UAV detection scene</figcaption>
-                <div class="plate js-plate hero__plate" data-scene="field">
-                    <canvas class="plate__canvas" data-scene="field" role="img" aria-label="False-colour aerial view of a farm: crop plots, a canal, a barn and greenhouses, annotated by an object detector"></canvas>
-                    <span class="plate__frame" aria-hidden="true"></span>
-                    <span class="plate__cursor" aria-hidden="true"></span>
-                    <div class="plate__bar" aria-hidden="true">
-                        <span class="plate__rec"><span class="led"></span>live</span>
-                        <span class="plate__seg">uav-04</span>
-                        <span class="plate__seg">rgb &middot; 8 fps</span>
-                        <span class="plate__seg plate__seg--right" data-readout></span>
-                    </div>
-                    <div class="plate__foot" aria-hidden="true">
-                        <span class="plate__scale">0 &mdash; 50 m</span>
-                        <span>frame 0001</span>
-                        <span class="plate__north">n &uarr;</span>
-                    </div>
-                </div>
-            </figure>
-
-            <div class="hero__row">
-                {% if profile.portrait_url %}
-                <figure class="portrait" id="portrait-card">
-                    <div class="portrait__cam">
-                        <div class="portrait__bar" aria-hidden="true">
-                            <span class="led led--coral"></span>
-                            <span>subj</span>
-                            <span>96&times;96</span>
-                            <span class="portrait__rec">rec</span>
-                        </div>
-                        <div class="portrait__screen screen">
-                            <img class="portrait__pixel" src="/assets/pixel/portrait-96.png" alt="{{ profile.portrait_alt | default: profile.primary_name }} — pixel-art portrait" width="288" height="288">
-                            <img class="portrait__photo" src="{{ profile.portrait_url }}" alt="{{ profile.portrait_alt | default: profile.primary_name }}" width="288" height="288">
-                            <span class="screen__glare" aria-hidden="true"></span>
-                        </div>
-                    </div>
-                    <figcaption class="portrait__cap">
-                        <p>{{ profile.portrait_caption | default: "Pixel study, 16 colours." }}</p>
-                        <button class="portrait__toggle" type="button" data-portrait-toggle aria-pressed="false">view photo</button>
-                        <span class="visually-hidden" role="status" id="portrait-status"></span>
-                    </figcaption>
-                </figure>
-                {% endif %}
-
-                {% assign project_total = 0 %}
-                {% for group in projects.groups %}{% assign project_total = project_total | plus: group.items.size %}{% endfor %}
-                {% assign funding_k = team.total_funding | divided_by: 1000 %}
-                <dl class="hud">
-                    <div class="hud__cell">
-                        <dt class="hud__k">Papers</dt>
-                        <dd class="hud__v">{{ collections.publications.size }}</dd>
-                    </div>
-                    <div class="hud__cell">
-                        <dt class="hud__k">Projects</dt>
-                        <dd class="hud__v">{{ project_total }}</dd>
-                    </div>
-                    <div class="hud__cell">
-                        <dt class="hud__k">Team</dt>
-                        <dd class="hud__v">{{ team.member_count }}<small>+</small></dd>
-                    </div>
-                    <div class="hud__cell">
-                        <dt class="hud__k">Funding</dt>
-                        <dd class="hud__v"><small>&yen;</small>{{ funding_k }}<small>K</small></dd>
-                    </div>
-                </dl>
-            </div>
-        </aside>
+  <div class="shell hero-spread">
+    <div>
+      <h1 id="hero-name">{% assign parts = profile.primary_name | split: " " %}{% for part in parts %}{% unless forloop.first %} {% endunless %}{% if forloop.last and parts.size > 1 %}<em>{{ part | escape }}</em>{% else %}{{ part | escape }}{% endif %}{% endfor %}</h1>
+      {% if profile.secondary_name and profile.secondary_name != "" %}<p>{{ profile.secondary_name }}</p>{% endif %}
+      <div class="bio">{{ profile.short_bio }}</div>
+      <nav class="contacts" aria-label="Contact and research profiles">
+      {% for item in social %}{% assign value = profile[item.key] %}{% if value and value != "" %}
+        {% if item.encode %}{% capture href %}mailto:{{ value | encodeEmail }}{% endcapture %}{% else %}{% assign prefix = value | slice: 0, 4 %}{% if prefix == "http" %}{% assign href = value %}{% else %}{% assign href = item.url | replace: "{value}", value %}{% endif %}{% endif %}
+        <a class="{% if item.key == "email" %}contact-primary{% else %}contact-link{% endif %}" href="{{ href }}"{% unless item.encode %} target="_blank" rel="noopener"{% endunless %}>{% if item.key == "email" %}<svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>Get in touch{% else %}{{ item.label }}<svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>{% endif %}</a>
+      {% endif %}{% endfor %}
+      </nav>
     </div>
+    <figure class="specimen" id="portrait-card">
+      <div class="specimen-mount">
+        <div class="plate-lines" aria-hidden="true"></div>
+        <img class="fern-print" src="/assets/field/fern.svg" width="420" height="640" alt="">
+        {% if profile.portrait_url %}<div class="photo-print"><img src="{{ profile.portrait_url }}" width="460" height="460" alt="{{ profile.portrait_alt }}"><div class="photo-legend"><span>Daoze Tang</span><span>2022</span></div></div>{% endif %}
+      </div>
+      <figcaption><div><span class="plate-ref">Fig. 1</span> {{ profile.portrait_caption }}</div></figcaption>
+    </figure>
+  </div>
 </section>

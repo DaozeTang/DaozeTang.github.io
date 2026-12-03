@@ -18,19 +18,16 @@
 <meta property="og:description" content="{{ pageDescription | strip_html | strip_newlines | truncatewords: 30 }}">
 <meta property="og:url" content="{{ pageUrl }}">
 <meta property="og:image" content="{{ site.url }}/assets/pixel/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pixel-art name plate for {{ profile.primary_name }}">
+<meta property="og:image:alt" content="{{ profile.primary_name }} — Field Press">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ title }} - {{ profile.navbar_name }}">
 <meta name="twitter:description" content="{{ pageDescription | strip_html | strip_newlines | truncatewords: 30 }}">
 <meta name="twitter:image" content="{{ site.url }}/assets/pixel/og.png">
-<meta name="theme-color" id="meta-theme-color" content="#070b0d">
+<meta name="theme-color" id="meta-theme-color" content="#f5f1e4">
 
 <script>
     (function () {
-        document.documentElement.classList.add("has-js");
-        var mode = "dark";
+        var mode = "light";
         try {
             var match = document.cookie.match(/(?:^|;\s*)dzt_theme=(light|dark|system)(?:;|$)/);
             var stored = match ? match[1] : localStorage.getItem("theme");
@@ -43,10 +40,9 @@
         root.setAttribute("data-theme", theme);
         root.setAttribute("data-theme-mode", mode);
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#070b0d" : "#e8ebdb");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#172a23" : "#f5f1e4");
     })();
 </script>
 
-<link rel="preload" href="/assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles/site.css">
 {% if headExtra %}{{ headExtra }}{% endif %}

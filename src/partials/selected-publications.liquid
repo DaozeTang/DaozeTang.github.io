@@ -1,17 +1,4 @@
-<section class="sec" id="selected-publications">
-    <header class="sec-head">
-        <span class="sec-head__no" aria-hidden="true">02</span>
-        <h2 class="sec-head__title">Selected papers<span class="sec-head__dot">.</span></h2>
-        <span class="sec-head__rule" aria-hidden="true"></span>
-        <div class="sec-head__aside">
-            <a class="chip" href="/publications/">All papers<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-        </div>
-    </header>
-
-    <div class="cart-list">
-        {% for item in collections.selectedPublications %}
-        {% assign pubNo = forloop.index %}
-        {% include "pub-card" %}
-        {% endfor %}
-    </div>
+<section class="home-section shell" id="selected-publications" aria-labelledby="selected-title">
+  <div class="section-heading"><h2 id="selected-title">Selected papers</h2><a class="text-link" href="/publications/">All publications <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+  {% for item in collections.selectedPublications %}{% include "pub-card" %}{% endfor %}
 </section>

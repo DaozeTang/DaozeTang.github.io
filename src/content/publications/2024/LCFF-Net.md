@@ -6,7 +6,7 @@ venue: "PLOS One"
 semantic_scholar_id: 1b48f24986dee8b191b58c2e6171b934d48c1513
 cover: /assets/images/covers/LCFF-Net.png
 authors:
-  - <b>Daoze Tang</b>
+  - Daoze Tang
   - Shuyun Tang
   - Zhipeng Fan#
 links:

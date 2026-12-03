@@ -6,7 +6,7 @@ venue: "PLOS One"
 semantic_scholar_id: 2a7384c413d8d3c7cec3c8531143aad4d42a345a
 cover: /assets/images/covers/CORE-Net.png
 authors:
-  - <b>Daoze Tang*</b>
+  - Daoze Tang*
   - Shuyun Tang*
   - Dequan Zheng#
 links:
