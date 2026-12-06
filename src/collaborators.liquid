@@ -10,7 +10,7 @@ metaDescription: >-
 ---
 {% assign institutions = collaborators.people | map: "institution" | uniq %}{% assign subtitle = collaborators.description %}
 {% capture summary %}<span><b>{{ collaborators.people.size }}</b> collaborators</span><span><b>{{ institutions.size }}</b> institutions</span>{% endcapture %}{% include "page-header" %}
-<div class="shell records"><div class="records-main">{% assign tones = "volt,pink,cyan,violet,orange" | split: "," %}{% assign pi = 0 %}{% for inst in institutions %}{% assign people = collaborators.people | where: "institution", inst %}
+<div class="shell records"><div class="records-main">{% assign tones = "volt,pink,cyan,teal,orange" | split: "," %}{% assign pi = 0 %}{% for inst in institutions %}{% assign people = collaborators.people | where: "institution", inst %}
   <section id="inst-{{ forloop.index }}" class="institution"><h2 class="institution-title" data-reveal><span class="institution-logo"><img width="44" height="44" src="{{ people.first.institution_logo }}" alt=""></span><span>{{ inst }}</span><small>{{ people.size }}</small></h2>
     <ul class="people" data-stagger>{% for person in people %}{% assign t = pi | modulo: 5 %}{% assign pi = pi | plus: 1 %}<li class="person card spot tone-{{ tones[t] }}" data-reveal><span class="initials" aria-hidden="true">{{ person.initials }}</span>{% if person.homepage %}<a class="person-name" href="{{ person.homepage }}" target="_blank" rel="noopener">{{ person.name }} <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>{% else %}<span class="person-name">{{ person.name }}</span>{% endif %}<span class="person-inst">{{ inst }}</span></li>{% endfor %}</ul>
   </section>{% endfor %}</div>

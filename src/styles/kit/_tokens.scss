@@ -17,7 +17,7 @@ $cjk: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Hiragino Sans GB', 'Noto Sa
   // Brand constants — the same in both themes.
   --volt: #d6ff3d;
   --pink: #ff3d8a;
-  --violet: #6e4dff;
+  --teal: #28786c;
   --cyan: #33e1ff;
   --orange: #ff7a2e;
   --ink: #09090d;
@@ -40,8 +40,8 @@ $cjk: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Hiragino Sans GB', 'Noto Sa
   --ease: cubic-bezier(.16, 1, .3, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
   --ease-io: cubic-bezier(.76, 0, .24, 1);
-  --grad: linear-gradient(100deg, var(--violet) 0%, var(--pink) 38%, var(--orange) 68%, var(--volt) 100%);
-  --grad-cool: linear-gradient(120deg, var(--cyan), var(--violet) 55%, var(--pink));
+  --grad: linear-gradient(100deg, #65baa8 0%, #a5cc85 55%, var(--volt) 100%);
+  --grad-cool: linear-gradient(120deg, var(--cyan), #65baa8 55%, var(--volt));
 }
 
 // Dark is the house look; light is a full sibling, not an afterthought.
@@ -66,7 +66,7 @@ $cjk: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Hiragino Sans GB', 'Noto Sa
   --shadow-s: 0 1px 0 rgb(255 255 255 / .05) inset, 0 12px 30px -18px rgb(0 0 0 / .8);
   --grain: .07;
   --field-bg: #09090d;
-  --field-a: #6a4bff;
+  --field-a: #28786c;
   --field-b: #ff3d8a;
   --field-c: #ff7a2e;
   --field-d: #d6ff3d;
@@ -86,16 +86,18 @@ $cjk: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Hiragino Sans GB', 'Noto Sa
   --fg: #0c0c12;
   --fg-2: #4c4b57;
   --fg-3: #686774;
-  --accent: #5b33ff;
+  // Deep teal stays readable on paper; dark mode retains the lime accent.
+  --accent: #216e62;
   --accent-2: #d60f5c;
-  --link: #5b33ff;
-  --tint: rgb(91 51 255 / .08);
+  --link: #216e62;
+  --tint: rgb(33 110 98 / .08);
+  --grad: linear-gradient(100deg, #216e62 0%, #456f50 55%, #65722b 100%);
   --selection: rgb(214 255 61 / .7);
-  --shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 30px 70px -36px rgb(30 20 60 / .38);
-  --shadow-s: 0 1px 0 rgb(255 255 255 / .8) inset, 0 10px 26px -18px rgb(30 20 60 / .35);
+  --shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 30px 70px -36px rgb(20 45 38 / .38);
+  --shadow-s: 0 1px 0 rgb(255 255 255 / .8) inset, 0 10px 26px -18px rgb(20 45 38 / .35);
   --grain: .05;
   --field-bg: #f2f0ea;
-  --field-a: #7a5cff;
+  --field-a: #65baa8;
   --field-b: #ff4f96;
   --field-c: #ff9a3d;
   --field-d: #d6ff3d;
@@ -107,7 +109,7 @@ $cjk: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Hiragino Sans GB', 'Noto Sa
 // and --c-ink (legible text on that fill).
 .tone-volt { --c: var(--volt); --c-ink: var(--on-volt); }
 .tone-pink { --c: var(--pink); --c-ink: #160008; }
-.tone-violet { --c: var(--violet); --c-ink: #ffffff; }
+.tone-teal { --c: var(--teal); --c-ink: #ffffff; }
 .tone-cyan { --c: var(--cyan); --c-ink: #001319; }
 .tone-orange { --c: var(--orange); --c-ink: #170800; }
 .tone-blue { --c: #3d6bff; --c-ink: #ffffff; }

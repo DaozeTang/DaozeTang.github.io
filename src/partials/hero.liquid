@@ -9,7 +9,6 @@
       <div class="viewer-shot">
         <img src="{{ profile.portrait_url }}" width="460" height="460" alt="{{ profile.portrait_alt }}" fetchpriority="high">
         {% for box in profile.portrait_detections %}<span class="bbox tone-{{ box.tone | default: "volt" }}" style="--x:{{ box.box[0] }}%;--y:{{ box.box[1] }}%;--w:{{ box.box[2] }}%;--h:{{ box.box[3] }}%;--b:{{ forloop.index0 }}" aria-hidden="true"><b>{{ box.label }} {{ box.score }}</b></span>{% endfor %}
-        <span class="viewer-scan" aria-hidden="true"></span>
       </div>
       <figcaption>{{ profile.portrait_caption }}</figcaption>
     </figure>

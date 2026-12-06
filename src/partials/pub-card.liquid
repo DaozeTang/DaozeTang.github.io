@@ -1,7 +1,7 @@
 <article class="paper card spot" data-reveal>
   {% if item.data.cover %}<a class="paper-fig" href="{{ item.data.cover }}" aria-label="Open figure from {{ item.data.title | escape }}"><img src="{{ item.data.cover }}" alt="Architecture diagram from the paper" loading="lazy" decoding="async"><span class="paper-zoom" aria-hidden="true"><svg class="ico"><use href="#i-plus"></use></svg></span></a>{% endif %}
   <div class="paper-body">
-    <p class="paper-meta"><span class="chip chip-fill tone-violet">{{ item.data.venue }}</span><span class="chip">{{ item.date | date: "%Y" }}</span>{% if item.data.highlight %}<span class="chip chip-fill tone-pink">{{ item.data.highlight }}</span>{% endif %}</p>
+    <p class="paper-meta"><span class="chip chip-fill tone-teal">{{ item.data.venue }}</span><span class="chip">{{ item.date | date: "%Y" }}</span>{% if item.data.highlight %}<span class="chip chip-fill tone-pink">{{ item.data.highlight }}</span>{% endif %}</p>
     {% assign titleParts = item.data.title | split: ": " %}
     <h3 class="paper-title">{% if titleParts.size > 1 %}<span class="paper-code">{{ titleParts[0] }}</span> {{ item.data.title | remove_first: titleParts[0] | remove_first: ": " }}{% else %}{{ item.data.title }}{% endif %}</h3>
     <p class="authors">{% assign authors = item.data.authors %}{% include "author-list" %}</p>

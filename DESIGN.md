@@ -6,7 +6,7 @@ A loud, kinetic introduction: the person first, the research record after. The h
 
 The hero sets an oversized Unbounded name over a live **thermal field** — a WebGL heat map of warped noise with contour lines that drifts slowly and warms up under the pointer. The portrait sits in a tilted glass "detector" card with bounding boxes (`profile.yml → portrait_detections`), a nod to the computer-vision work.
 
-Below the fold the page turns into a calm dark (or paper) canvas: a bento of education, experience and a volt honors card; an editorial news list; paper cards with gradient model names; and an indigo field panel for the research group with counting statistics.
+Below the fold the page turns into a calm dark (or paper) canvas: a bento of education, experience and a volt honors card; an editorial news list; paper cards with gradient model names; and a teal field panel for the research group with counting statistics.
 
 | Role | Colour |
 | --- | --- |
@@ -14,7 +14,8 @@ Below the fold the page turns into a calm dark (or paper) canvas: a bento of edu
 | Paper (light ground) | `#f2f0ea` |
 | Volt (primary accent) | `#d6ff3d` |
 | Hot pink | `#ff3d8a` |
-| Violet | `#6e4dff` |
+| Teal (filled accents) | `#28786c` |
+| Deep teal (light-theme text and links) | `#216e62` |
 | Cyan | `#33e1ff` |
 | Orange | `#ff7a2e` |
 

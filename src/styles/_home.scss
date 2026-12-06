@@ -128,16 +128,6 @@
 }
 .fx-reveal .bbox { animation: bbox-in 1s var(--ease) both; animation-delay: calc(1.15s + var(--b) * .45s); }
 @keyframes bbox-in { from { opacity: 0; clip-path: inset(50% 50% 50% 50%); } to { opacity: 1; clip-path: inset(-40px -40px -40px -40px); } }
-.viewer-scan {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent 38%, rgb(214 255 61 / .16) 49.4%, rgb(214 255 61 / .85) 50%, transparent 50.4%);
-  background-size: 100% 240%;
-  mix-blend-mode: screen;
-  animation: scan 5.5s var(--ease-io) infinite;
-}
-@keyframes scan { from { background-position: 0 100%; } to { background-position: 0 0; } }
 .viewer figcaption {
   padding: 10px 8px 3px;
   color: rgb(245 244 239 / .6);
@@ -481,11 +471,11 @@
 
 // Team -------------------------------------------------------------------------
 .team-panel {
-  --field-bg: #0a0820;
-  --field-a: #2b17ff;
-  --field-b: #8b5cff;
-  --field-c: #33e1ff;
-  --field-d: #ff3d8a;
+  --field-bg: #081c18;
+  --field-a: #185b50;
+  --field-b: #65baa8;
+  --field-c: #a5cc85;
+  --field-d: #d6ff3d;
   --field-line: #ffffff;
   position: relative;
   isolation: isolate;
