@@ -4,7 +4,7 @@ A loud, kinetic introduction: the person first, the research record after. The h
 
 ## Visual language
 
-The hero sets an oversized Unbounded name over a live **thermal field** — a WebGL heat map of warped noise with contour lines that drifts slowly and warms up under the pointer. The portrait sits in a tilted glass "detector" card with bounding boxes (`profile.yml → portrait_detections`), a nod to the computer-vision work. Two crossing tapes carry keywords (`display.yml → marquee`).
+The hero sets an oversized Unbounded name over a live **thermal field** — a WebGL heat map of warped noise with contour lines that drifts slowly and warms up under the pointer. The portrait sits in a tilted glass "detector" card with bounding boxes (`profile.yml → portrait_detections`), a nod to the computer-vision work.
 
 Below the fold the page turns into a calm dark (or paper) canvas: a bento of education, experience and a volt honors card; an editorial news list; paper cards with gradient model names; and an indigo field panel for the research group with counting statistics.
 

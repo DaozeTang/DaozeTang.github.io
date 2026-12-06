@@ -18,7 +18,7 @@ npm run kit:check         # validate the shared Voltage design kit (also runs be
 | --- | --- |
 | Bio, education, experience, awards | `src/data/profile.yml` |
 | Social/contact buttons | `src/data/social.yml` |
-| Homepage sections on/off, hero tape words | `src/data/display.yml` |
+| Homepage sections on/off | `src/data/display.yml` |
 | Portrait detection boxes | `src/data/profile.yml` → `portrait_detections` |
 | Papers | `src/content/publications/<year>/*.md` |
 | Software copyrights and patents | `src/data/registrations.yml` |

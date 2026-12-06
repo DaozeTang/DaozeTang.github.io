@@ -25,10 +25,3 @@
     </div>
   </div>
 </section>
-{% if display.marquee.size > 0 %}
-<div class="tapes" aria-hidden="true">
-  {% assign tapeTones = "volt,pink" | split: "," %}{% for tone in tapeTones %}
-  <div class="marquee tape tape-{{ forloop.index }} tone-{{ tone }}{% if forloop.last %} marquee-reverse{% endif %}" style="--speed:{% if forloop.first %}46s{% else %}58s{% endif %}"><div class="marquee-track">{% for copy in (1..2) %}<div class="marquee-set">{% for round in (1..2) %}{% for word in display.marquee %}<span class="marquee-item">{{ word }}<svg class="ico"><use href="#i-spark"></use></svg></span>{% endfor %}{% endfor %}</div>{% endfor %}</div></div>
-  {% endfor %}
-</div>
-{% endif %}
