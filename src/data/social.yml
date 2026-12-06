@@ -15,10 +15,6 @@
   label: ORCID
   url: "https://orcid.org/{value}"
 
-- key: blog
-  label: Blog
-  url: "{value}"
-
 - key: linkedin
   label: LinkedIn
   url: "https://www.linkedin.com/in/{value}"
