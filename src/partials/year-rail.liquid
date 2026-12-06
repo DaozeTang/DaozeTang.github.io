@@ -1,3 +1,3 @@
-<aside class="rail"><h2>By year</h2><nav aria-label="Jump to year" id="year-rail">
-  {% for group in groups %}<a class="rail-link" href="#year-{{ group.year }}"><span>{{ group.year }}</span><span>{{ group.items.size }}</span></a>{% endfor %}
+<aside class="rail"><h2 class="rail-title">By year</h2><nav aria-label="Jump to year" id="year-rail">
+  {% for group in groups %}<a class="rail-link" href="#year-{{ group.year }}"><span>{{ group.year }}</span><small>{{ group.items.size }}</small></a>{% endfor %}
 </nav></aside>

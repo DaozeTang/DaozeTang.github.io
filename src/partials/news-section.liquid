@@ -1,6 +1,13 @@
-<section class="home-section journal shell" id="news" aria-labelledby="news-title">
-  <div class="section-heading"><h2 id="news-title">Recent news</h2><span class="section-detail">{{ collections.news.size }} entries</span></div>
-  <ol class="news-list">{% for item in collections.news limit:display.homepage.num_news %}
-    <li><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time><div>{{ item.data.title }}{% if item.data.badge %}<small>{{ item.data.badge }}</small>{% endif %}</div></li>
-  {% endfor %}</ol>
+<section class="block news" id="news" aria-labelledby="news-title">
+  <div class="shell">
+    <header class="sec-head" data-reveal>
+      <span class="sec-idx"><b>02</b>Dispatches</span>
+      <h2 class="sec-title" id="news-title">Recent <em>news</em></h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+      <span class="sec-aside chip">{{ collections.news.size }} entries</span>
+    </header>
+    <ol class="news-list" data-stagger>{% for item in collections.news limit:display.homepage.num_news %}
+      <li class="news-item" data-reveal><time datetime="{{ item.date | date: '%Y-%m-%d' }}"><b>{{ item.date | date: "%b" }}</b>{{ item.date | date: "%Y" }}</time><p>{{ item.data.title }}</p>{% if item.data.badge %}<span class="chip chip-fill tone-pink">{{ item.data.badge }}</span>{% endif %}</li>
+    {% endfor %}</ol>
+  </div>
 </section>

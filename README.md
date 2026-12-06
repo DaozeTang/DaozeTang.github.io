@@ -9,7 +9,7 @@ npm install
 npm run serve             # dev server with live reload
 npm run build             # production build into _site/
 npm run citations:refresh # re-resolve publication citation counts
-npm run theme:check       # validate the shared botanical plates (also runs before build)
+npm run kit:check         # validate the shared Voltage design kit (also runs before build)
 ```
 
 ## Edit
@@ -18,7 +18,8 @@ npm run theme:check       # validate the shared botanical plates (also runs befo
 | --- | --- |
 | Bio, education, experience, awards | `src/data/profile.yml` |
 | Social/contact buttons | `src/data/social.yml` |
-| Homepage sections on/off | `src/data/display.yml` |
+| Homepage sections on/off, hero tape words | `src/data/display.yml` |
+| Portrait detection boxes | `src/data/profile.yml` → `portrait_detections` |
 | Papers | `src/content/publications/<year>/*.md` |
 | Software copyrights and patents | `src/data/registrations.yml` |
 | Recent collaborators | `src/data/collaborators.yml` |
@@ -29,9 +30,9 @@ Paper front matter: `title`, `date`, `venue`, `selected`, optional `highlight`, 
 
 CI runs `npm run citations:refresh` before `npm run build`; a local build uses the existing `src/data/citations.json` cache. Badges render in the HTML without a browser request. The refresh prefers Semantic Scholar for new papers, with OpenAlex (by DOI) as a fallback. Cached counts stay with their source, and `fetchedAt` changes only when a count changes. On pushes to `main` and daily at 06:30 UTC, the deployment workflow verifies that badges rendered for nonzero counts and commits any cache updates.
 
-## Field Press
+## Voltage kit
 
-The homepage and journal are companion editions of a botanical fieldbook. Both carry their own local copies of the illustrated fern, cosmos and sprig in `src/assets/field/`; neither site needs the other repository to run. `npm run theme:check` verifies these assets and checks consistency when both repositories are present. To copy the other site’s plates into this one, run `npm run theme:sync` in the receiving repository. Each site owns its own layouts and styling in `src/` so that a reading page can behave differently from a portfolio.
+The homepage and the journal share one design kit: tokens, base and component styles, the effects script (`fx.js`, including the WebGL thermal field), the icon sprite, the `dz` mark and the fonts. Each repository carries its own copy, so neither needs the other to build. `npm run kit:check` validates the kit and, when both repositories sit side by side, confirms the copies are identical; `npm run kit:sync` copies the other site's kit into this one. Layouts and site-specific styles stay in each repository.
 
 See `DESIGN.md` for visual conventions.
 

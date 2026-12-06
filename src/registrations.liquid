@@ -3,12 +3,13 @@ layout: base.liquid
 title: Registrations
 navTitle: Registrations
 permalink: /registrations/
+fieldSeed: 9.2
 subtitle: >-
   Registered software copyrights and patents arising from my research and
   development work.
 ---
 {% assign total = 0 %}{% assign groups = registrations.groups %}{% for group in groups %}{% assign total = total | plus: group.items.size %}{% endfor %}
-{% capture summary %}<span>{{ total }} registrations</span>{% endcapture %}{% assign plant = "fern" %}{% include "page-header" %}
-<div class="shell records"><div class="records-main">{% for group in groups %}<section class="year-block" id="year-{{ group.year }}"><h2 class="year-title">{{ group.year }}</h2>
-  {% for item in group.items %}<article class="registry-entry"><h3>{{ item.title }}</h3><dl><div><dt>Registration no.</dt><dd><code>{{ item.registration_number }}</code> <button type="button" class="copy-btn" data-copy="{{ item.registration_number }}" aria-label="Copy registration number {{ item.registration_number }}" hidden><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span>Copy</span></button></dd></div><div><dt>Type</dt><dd>{{ item.type }}</dd></div><div><dt>Role</dt><dd>{{ item.role }}</dd></div></dl></article>{% endfor %}
+{% capture summary %}<span><b>{{ total }}</b> registrations</span>{% endcapture %}{% include "page-header" %}
+<div class="shell records"><div class="records-main">{% for group in groups %}<section class="year-block" id="year-{{ group.year }}"><h2 class="year-title" data-reveal><span>{{ group.year }}</span><small>{{ group.items.size }} {% if group.items.size == 1 %}record{% else %}records{% endif %}</small></h2>
+  <div class="registry-list" data-stagger>{% for item in group.items %}<article class="registry-entry card spot" data-reveal><p class="registry-type"><span class="chip chip-fill tone-orange">{{ item.type }}</span><span class="chip">{{ item.role }}</span></p><h3>{{ item.title }}</h3><dl><div class="registry-no"><dt>Registration no.</dt><dd><code>{{ item.registration_number }}</code> <button type="button" class="copy-btn" data-copy="{{ item.registration_number }}" aria-label="Copy registration number {{ item.registration_number }}" hidden><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span>Copy</span></button></dd></div><div><dt>Type</dt><dd>{{ item.type }}</dd></div><div><dt>Role</dt><dd>{{ item.role }}</dd></div></dl></article>{% endfor %}</div>
 </section>{% endfor %}</div>{% include "year-rail" %}</div>

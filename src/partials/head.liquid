@@ -1,46 +1,55 @@
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 {% assign pageDescription = metaDescription | default: profile.short_bio %}
 {%- assign pageUrl = page.url | encodeUri | prepend: site.url -%}
 <meta name="description" content="{{ pageDescription | strip_html | strip_newlines | truncatewords: 30 }}">
 <meta name="author" content="{{ profile.primary_name }}">
 <title>{{ title }} - {{ profile.navbar_name }}</title>
+<link rel="icon" type="image/svg+xml" href="/assets/kit/mark.svg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {% if noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ pageUrl }}">
 <link rel="sitemap" href="/sitemap.xml">
+<link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:title" content="{{ title }} - {{ profile.navbar_name }}">
 <meta property="og:description" content="{{ pageDescription | strip_html | strip_newlines | truncatewords: 30 }}">
 <meta property="og:url" content="{{ pageUrl }}">
-<meta property="og:image" content="{{ site.url }}/assets/pixel/og.png">
-<meta property="og:image:alt" content="{{ profile.primary_name }} — Field Press">
+<meta property="og:image" content="{{ site.url }}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ profile.primary_name }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ title }} - {{ profile.navbar_name }}">
 <meta name="twitter:description" content="{{ pageDescription | strip_html | strip_newlines | truncatewords: 30 }}">
-<meta name="twitter:image" content="{{ site.url }}/assets/pixel/og.png">
-<meta name="theme-color" id="meta-theme-color" content="#f5f1e4">
+<meta name="twitter:image" content="{{ site.url }}/assets/og.png">
+<meta name="theme-color" id="meta-theme-color" content="#09090d">
 
 <script>
     (function () {
-        var mode = "light";
+        var root = document.documentElement;
+        var mode = "system";
         try {
             var match = document.cookie.match(/(?:^|;\s*)dzt_theme=(light|dark|system)(?:;|$)/);
             var stored = match ? match[1] : localStorage.getItem("theme");
             if (stored === "light" || stored === "dark" || stored === "system") mode = stored;
         } catch (e) {}
         var theme = mode === "system"
-            ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+            ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
             : mode;
-        var root = document.documentElement;
         root.setAttribute("data-theme", theme);
         root.setAttribute("data-theme-mode", mode);
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#172a23" : "#f5f1e4");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f2f0ea" : "#09090d");
+        if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            root.classList.add("fx-reveal");
+            setTimeout(function () { if (!window.DZFX) root.classList.remove("fx-reveal"); }, 3500);
+        }
     })();
 </script>
 

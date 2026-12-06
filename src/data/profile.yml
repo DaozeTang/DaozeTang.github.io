@@ -20,6 +20,17 @@ portrait_url: /assets/images/profile/daoze-tang.jpg
 portrait_alt: Portrait photograph of Daoze Tang
 portrait_caption: >-
   Daoze Tang, China, 2022.
+# Decorative detection boxes drawn over the portrait on the homepage.
+# box: [x, y, width, height] as percentages of the photograph.
+portrait_detections:
+- label: person
+  score: "0.98"
+  box: [1, 1, 81, 97]
+  tone: volt
+- label: cat
+  score: "0.97"
+  box: [66, 61, 31, 28]
+  tone: pink
 
 education:
 - name: China Agricultural University

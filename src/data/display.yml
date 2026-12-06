@@ -5,5 +5,16 @@ homepage:
   num_news: 10
   show_team_summary: true
 
+# Words on the moving tapes below the homepage hero.
+marquee:
+  - Computer Vision
+  - Object Detection
+  - UAV Imagery
+  - Remote Sensing
+  - Multispectral Fusion
+  - Tiny Targets
+  - Guitar
+  - Books
+
 footer_text: >-
   <code>assert os.getenv("Smoking", "False") != "True", "Cigarettes are a drug, not a feature."</code>

@@ -1,7 +1,15 @@
-<footer class="footer" id="site-footer"><div class="shell">
-  <div class="foot-row"><a class="brand" href="/"><svg aria-hidden="true" class="brand-mark"><use href="#i-sprig"></use></svg>{{ profile.navbar_name }}</a>
-    <nav aria-label="Footer"><a href="{{ profile.blog }}">Personal blog</a><a href="/sitemap.xml">Sitemap</a><a href="#site-header">Back to top <svg class="ico" aria-hidden="true"><use href="#i-up"></use></svg></a></nav>
+<footer class="foot" id="site-footer">
+  <div class="shell">
+    <div class="foot-cta" data-reveal>
+      <p class="foot-kicker"><span class="live-dot"></span>Work with me</p>
+      <p class="foot-pitch">I’m open to academic <em>collaborations</em>, joint doctoral training and Ph.D. opportunities.</p>
+      <a class="btn btn-volt" href="mailto:{{ profile.email | encodeEmail }}" data-magnetic><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>Get in touch<svg class="ico ico-go" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+    <div class="foot-grid">
+      <a class="brand" href="/"><svg class="brand-mark" aria-hidden="true"><use href="#i-mark"></use></svg><span>{{ profile.navbar_name }}</span></a>
+      <nav class="foot-nav" aria-label="Footer"><a href="{{ profile.blog }}">Personal blog</a><a href="/sitemap.xml">Sitemap</a><a href="#site-header">Back to top <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a></nav>
+    </div>
+    <a class="foot-word" href="/" aria-label="{{ profile.primary_name }} — home">{{ profile.primary_name }}</a>
+    <div class="foot-fine"><span>© 2022–{{ "now" | date: "%Y" }} {{ profile.primary_name }}</span>{% if display.footer_text %}<small class="foot-note">{{ display.footer_text }}</small>{% endif %}<span>Updated {{ "now" | date: "%B %Y" }}</span></div>
   </div>
-  <div class="foot-fine"><span>© 2022–{{ "now" | date: "%Y" }} {{ profile.primary_name }}</span><span>Updated {{ "now" | date: "%B %Y" }}</span></div>
-  {% if display.footer_text %}<small class="foot-note">{{ display.footer_text }}</small>{% endif %}
-</div></footer>
+</footer>

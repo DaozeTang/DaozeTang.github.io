@@ -1,3 +1,5 @@
-@use "field-base";
-@use "field-home";
-@use "field-records";
+@use 'kit/tokens';
+@use 'kit/base';
+@use 'kit/components';
+@use 'home';
+@use 'records';

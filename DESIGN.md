@@ -1,28 +1,33 @@
-# Field Press · Personal fieldbook
+# Voltage · dztang.net
 
-Introduce the person before showing the catalogue. Open with Daoze, his photograph, and a short first-person introduction; follow with education and experience before research records.
+A loud, kinetic introduction: the person first, the research record after. The homepage and the journal share one design kit and look like two rooms of the same building.
 
 ## Visual language
 
-An oversized serif name faces the mounted photograph and a printed fern. The muted straw sheet and slight rotation distinguish the photograph from publication figures, which stay flat and undistorted.
+The hero sets an oversized Unbounded name over a live **thermal field** — a WebGL heat map of warped noise with contour lines that drifts slowly and warms up under the pointer. The portrait sits in a tilted glass "detector" card with bounding boxes (`profile.yml → portrait_detections`), a nod to the computer-vision work. Two crossing tapes carry keywords (`display.yml → marquee`).
+
+Below the fold the page turns into a calm dark (or paper) canvas: a bento of education, experience and a volt honors card; an editorial news list; paper cards with gradient model names; and an indigo field panel for the research group with counting statistics.
 
 | Role | Colour |
 | --- | --- |
-| Paper | `#f5f1e4` |
-| Forest ink | `#173d32` |
-| Straw | `#f3df89` |
-| Rust | `#914526` |
+| Ink (dark ground) | `#09090d` |
+| Paper (light ground) | `#f2f0ea` |
+| Volt (primary accent) | `#d6ff3d` |
+| Hot pink | `#ff3d8a` |
+| Violet | `#6e4dff` |
+| Cyan | `#33e1ff` |
+| Orange | `#ff7a2e` |
 
-Use serif type for editorial hierarchy, sans for navigation and running text, and monospace for code. Dark mode changes the reading surface, not the meaning of an accent.
+Unbounded is the display face, Geist the text face, Geist Mono labels data and code, and Instrument Serif italic supplies the single soft word in each heading. Dark is the house look; light is a full sibling that keeps every accent.
 
 ## Interaction
 
-The original photograph is a static plate. The introduction flows directly into the background section, where a timeline groups education and experience and a separate sheet lists honors. Project filters and year navigation work on the same server-rendered records without fetching remote data.
+Content reveals on scroll, cards carry a pointer spotlight, the portrait card tilts, primary buttons are magnetic, and the theme switch wipes the page in a circle from the toggle (View Transitions). Project filters slide a pill between roles; the year rail follows the reader.
 
-Both sites keep primary links usable without JavaScript. Reduced-motion mode bypasses decorative animation; keyboard focus must remain visible.
+Everything is progressive: without JavaScript the page is complete and the field shows a static gradient; with reduced motion the field renders one still frame and nothing animates in. Keyboard focus stays visible.
 
-## Artwork and maintenance
+## Shared kit
 
-Original SVG plates and sprig are local to `src/assets/field/`. The fern and cosmos are illustrations, not research figures. The favicon and touch icon derive from the sprig; the social card uses the site palette, title and botanical plate. The mounted portrait uses the original photograph, `src/assets/images/profile/daoze-tang.jpg`.
+Both repositories carry identical copies of the Voltage kit: `src/styles/kit/` (tokens, base, components), `src/scripts/fx.js`, `src/partials/kit-sprite.liquid`, `src/assets/kit/mark.svg` and the four WOFF2 fonts in `src/assets/fonts/`. `npm run kit:check` (also run by `build`) validates them and confirms both copies match when the sibling repository is present; `npm run kit:sync` copies the sibling's kit in. Site-specific styles live in `src/styles/_home.scss` and `_records.scss`.
 
-Use `npm run theme:check` to validate the shared vector assets. Site-specific styles remain independent.
+The favicon, touch icon and social card (`src/assets/og.png`) use the `dz` monogram and the thermal field.

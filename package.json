@@ -6,12 +6,12 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "build": "node scripts/field-theme.js check && eleventy",
+    "build": "node scripts/kit.js check && eleventy",
     "citations:refresh": "node scripts/refresh-citations.js",
     "serve": "eleventy --serve",
     "clean": "rm -rf _site",
-    "theme:check": "node scripts/field-theme.js check",
-    "theme:sync": "node scripts/field-theme.js sync"
+    "kit:check": "node scripts/kit.js check",
+    "kit:sync": "node scripts/kit.js sync"
   },
   "engines": {
     "node": ">=22"

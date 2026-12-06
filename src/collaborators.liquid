@@ -3,17 +3,18 @@ layout: base.liquid
 title: Recent Collaborators
 navTitle: Collaborators
 permalink: /collaborators/
+fieldSeed: 14.8
 metaDescription: >-
   Meet Daoze Tang's recent major collaborators and their institutional
   affiliations.
 ---
 {% assign institutions = collaborators.people | map: "institution" | uniq %}{% assign subtitle = collaborators.description %}
-{% capture summary %}<span>{{ collaborators.people.size }} collaborators</span><span>{{ institutions.size }} institutions</span>{% endcapture %}{% include "page-header" %}
-<div class="shell records"><div class="records-main">{% for inst in institutions %}{% assign people = collaborators.people | where: "institution", inst %}
-  <section id="inst-{{ forloop.index }}" class="institution"><h2><img width="44" height="44" src="{{ people.first.institution_logo }}" alt="">{{ inst }}</h2>
-    <ul>{% for person in people %}<li><span class="initials" aria-hidden="true">{{ person.initials }}</span>{% if person.homepage %}<a href="{{ person.homepage }}" target="_blank" rel="noopener">{{ person.name }} <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>{% else %}{{ person.name }}{% endif %}</li>{% endfor %}</ul>
+{% capture summary %}<span><b>{{ collaborators.people.size }}</b> collaborators</span><span><b>{{ institutions.size }}</b> institutions</span>{% endcapture %}{% include "page-header" %}
+<div class="shell records"><div class="records-main">{% assign tones = "volt,pink,cyan,violet,orange" | split: "," %}{% assign pi = 0 %}{% for inst in institutions %}{% assign people = collaborators.people | where: "institution", inst %}
+  <section id="inst-{{ forloop.index }}" class="institution"><h2 class="institution-title" data-reveal><span class="institution-logo"><img width="44" height="44" src="{{ people.first.institution_logo }}" alt=""></span><span>{{ inst }}</span><small>{{ people.size }}</small></h2>
+    <ul class="people" data-stagger>{% for person in people %}{% assign t = pi | modulo: 5 %}{% assign pi = pi | plus: 1 %}<li class="person card spot tone-{{ tones[t] }}" data-reveal><span class="initials" aria-hidden="true">{{ person.initials }}</span>{% if person.homepage %}<a class="person-name" href="{{ person.homepage }}" target="_blank" rel="noopener">{{ person.name }} <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>{% else %}<span class="person-name">{{ person.name }}</span>{% endif %}<span class="person-inst">{{ inst }}</span></li>{% endfor %}</ul>
   </section>{% endfor %}</div>
-  <aside class="rail"><h2>Institutions</h2><nav aria-label="Institutions">{% for inst in institutions %}<a class="rail-link" href="#inst-{{ forloop.index }}">{{ inst }}</a>{% endfor %}</nav>
-    <div class="collaborate"><h2>Work with me</h2><p>I’m open to academic collaborations, joint doctoral training and Ph.D. opportunities.</p><a class="text-link" href="mailto:{{ profile.email | encodeEmail }}">Get in touch <svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></a></div>
+  <aside class="rail"><h2 class="rail-title">Institutions</h2><nav aria-label="Institutions">{% for inst in institutions %}<a class="rail-link" href="#inst-{{ forloop.index }}"><span>{{ inst }}</span></a>{% endfor %}</nav>
+    <div class="collaborate card tone-volt"><h2>Work with me</h2><p>I’m open to academic collaborations, joint doctoral training and Ph.D. opportunities.</p><a class="btn btn-s" href="mailto:{{ profile.email | encodeEmail }}">Get in touch<svg class="ico ico-go" aria-hidden="true"><use href="#i-mail"></use></svg></a></div>
   </aside>
 </div>

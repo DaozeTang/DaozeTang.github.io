@@ -1,11 +1,17 @@
-<header class="masthead" id="site-header">
-  <div class="shell masthead-inner">
-    <a class="brand" href="/" aria-label="{{ profile.primary_name }} — home"><svg aria-hidden="true" class="brand-mark"><use href="#i-sprig"></use></svg><span>{{ profile.navbar_name }}</span></a>
-    <button class="tool menu-toggle" id="nav-burger" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg></button>
-    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<header class="hdr" id="site-header">
+  <div class="hdr-bar">
+    <a class="brand" href="/" aria-label="{{ profile.primary_name }} — home"><svg class="brand-mark" aria-hidden="true"><use href="#i-mark"></use></svg><span data-scramble>{{ profile.navbar_name }}</span></a>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
       {% for item in navigation.pages %}<a href="{{ item.url }}"{% if item.name == navTitle %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
       <a href="{{ profile.blog }}">Blog <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
     </nav>
-    <button class="tool theme-toggle" id="theme-toggle" aria-label="Change theme" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+    <div class="hdr-actions">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Change theme" hidden><svg class="ico ti ti-light" aria-hidden="true"><use href="#i-sun"></use></svg><svg class="ico ti ti-dark" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="ico ti ti-system" aria-hidden="true"><use href="#i-system"></use></svg></button>
+      <button class="icon-btn burger" id="nav-burger" type="button" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+    </div>
   </div>
+  <nav class="drawer" id="nav-drawer" aria-label="Mobile navigation" hidden>
+    {% for item in navigation.pages %}<a href="{{ item.url }}"{% if item.name == navTitle %} aria-current="page"{% endif %}>{{ item.name }}<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{% endfor %}
+    <a href="{{ profile.blog }}">Blog<svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
+  </nav>
 </header>

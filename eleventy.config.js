@@ -75,8 +75,9 @@ module.exports = function (eleventyConfig) {
     });
 
     eleventyConfig.addPassthroughCopy({ "src/assets/images": "assets/images" });
-    eleventyConfig.addPassthroughCopy({ "src/assets/field": "assets/field" });
-    eleventyConfig.addPassthroughCopy({ "src/assets/pixel": "assets/pixel" });
+    eleventyConfig.addPassthroughCopy({ "src/assets/kit": "assets/kit" });
+    eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "assets/fonts" });
+    eleventyConfig.addPassthroughCopy({ "src/assets/og.png": "assets/og.png" });
     eleventyConfig.addPassthroughCopy({ "src/assets/favicon.png": "favicon.png" });
     eleventyConfig.addPassthroughCopy({ "src/assets/apple-touch-icon.png": "apple-touch-icon.png" });
     eleventyConfig.addPassthroughCopy({ "src/scripts": "scripts" });

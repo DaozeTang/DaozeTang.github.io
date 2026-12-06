@@ -3,13 +3,14 @@ layout: base.liquid
 title: Publications
 navTitle: Publications
 permalink: /publications/
+fieldSeed: 11.4
 subtitle: >-
   Journal articles, conference papers, and preprints — the written record of
   what we've been exploring.
 ---
 {% assign totalCitations = 0 %}{% for item in collections.publications %}{% assign cite = citations[item.data.semantic_scholar_id] %}{% if cite.count %}{% assign totalCitations = totalCitations | plus: cite.count %}{% endif %}{% endfor %}
-{% capture summary %}<span>{{ collections.publications.size }} papers</span><span>{{ totalCitations }} citations</span>{% endcapture %}
-{% assign plant = "fern" %}{% include "page-header" %}
+{% capture summary %}<span><b>{{ collections.publications.size }}</b> papers</span><span><b>{{ totalCitations }}</b> citations</span>{% endcapture %}
+{% include "page-header" %}
 <div class="shell records"><div class="records-main">{% assign groups = collections.publicationsByYear %}{% for group in groups %}
-  <section class="year-block" id="year-{{ group.year }}"><h2 class="year-title">{{ group.year }}</h2>{% for item in group.items %}{% include "pub-card" %}{% endfor %}</section>
+  <section class="year-block" id="year-{{ group.year }}"><h2 class="year-title" data-reveal><span>{{ group.year }}</span><small>{{ group.items.size }} {% if group.items.size == 1 %}paper{% else %}papers{% endif %}</small></h2><div class="papers">{% for item in group.items %}{% include "pub-card" %}{% endfor %}</div></section>
 {% endfor %}</div>{% include "year-rail" %}</div>

@@ -1,23 +1,34 @@
 <section class="hero" id="about" aria-labelledby="hero-name">
-  <div class="shell hero-spread">
-    <div>
-      <h1 id="hero-name">{% assign parts = profile.primary_name | split: " " %}{% for part in parts %}{% unless forloop.first %} {% endunless %}{% if forloop.last and parts.size > 1 %}<em>{{ part | escape }}</em>{% else %}{{ part | escape }}{% endif %}{% endfor %}</h1>
-      {% if profile.secondary_name and profile.secondary_name != "" %}<p>{{ profile.secondary_name }}</p>{% endif %}
-      <div class="bio">{{ profile.short_bio }}</div>
-      <nav class="contacts" aria-label="Contact and research profiles">
+  <div class="field" data-field data-field-focus="0.86,0.42,0.14" data-field-energy="0"></div>
+  <div class="shell hero-inner">
+    <h1 class="hero-name" id="hero-name"><span class="visually-hidden">{{ profile.primary_name }}</span>{% assign words = profile.primary_name | split: " " %}{% assign li = 0 %}{% for word in words %}<span class="hn-word" aria-hidden="true">{% if forloop.last and forloop.length > 1 %}<svg class="hn-spark" aria-hidden="true"><use href="#i-spark"></use></svg>{% endif %}{% assign letters = word | split: "" %}{% for letter in letters %}<span class="hn-l" style="--l:{{ li }}">{{ letter }}</span>{% assign li = li | plus: 1 %}{% endfor %}</span>{% endfor %}</h1>
+    {% if profile.secondary_name and profile.secondary_name != "" %}<p class="hero-alt">{{ profile.secondary_name }}</p>{% endif %}
+    {% if profile.portrait_url %}
+    <figure class="viewer" id="portrait-card" data-tilt="6">
+      <div class="viewer-bar" aria-hidden="true"><span><span class="live-dot"></span>detect.py</span><span>{{ profile.portrait_detections.size }} objects</span></div>
+      <div class="viewer-shot">
+        <img src="{{ profile.portrait_url }}" width="460" height="460" alt="{{ profile.portrait_alt }}" fetchpriority="high">
+        {% for box in profile.portrait_detections %}<span class="bbox tone-{{ box.tone | default: "volt" }}" style="--x:{{ box.box[0] }}%;--y:{{ box.box[1] }}%;--w:{{ box.box[2] }}%;--h:{{ box.box[3] }}%;--b:{{ forloop.index0 }}" aria-hidden="true"><b>{{ box.label }} {{ box.score }}</b></span>{% endfor %}
+        <span class="viewer-scan" aria-hidden="true"></span>
+      </div>
+      <figcaption>{{ profile.portrait_caption }}</figcaption>
+    </figure>
+    {% endif %}
+    <div class="hero-foot">
+      <div class="hero-bio" data-reveal>{{ profile.short_bio }}</div>
+      <nav class="hero-links" aria-label="Contact and research profiles" data-reveal data-stagger>
       {% for item in social %}{% assign value = profile[item.key] %}{% if value and value != "" %}
         {% if item.encode %}{% capture href %}mailto:{{ value | encodeEmail }}{% endcapture %}{% else %}{% assign prefix = value | slice: 0, 4 %}{% if prefix == "http" %}{% assign href = value %}{% else %}{% assign href = item.url | replace: "{value}", value %}{% endif %}{% endif %}
-        <a class="{% if item.key == "email" %}contact-primary{% else %}contact-link{% endif %}" href="{{ href }}"{% unless item.encode %} target="_blank" rel="noopener"{% endunless %}>{% if item.key == "email" %}<svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>Get in touch{% else %}{{ item.label }}<svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>{% endif %}</a>
+        {% if item.key == "email" %}<a class="btn btn-volt hero-mail" href="{{ href }}" data-magnetic><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>Get in touch<svg class="ico ico-go" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{% else %}<a class="btn btn-ghost btn-s" href="{{ href }}" target="_blank" rel="noopener">{{ item.label }}<svg class="ico ico-out" aria-hidden="true"><use href="#i-external"></use></svg></a>{% endif %}
       {% endif %}{% endfor %}
       </nav>
     </div>
-    <figure class="specimen" id="portrait-card">
-      <div class="specimen-mount">
-        <div class="plate-lines" aria-hidden="true"></div>
-        <img class="fern-print" src="/assets/field/fern.svg" width="420" height="640" alt="">
-        {% if profile.portrait_url %}<div class="photo-print"><img src="{{ profile.portrait_url }}" width="460" height="460" alt="{{ profile.portrait_alt }}"><div class="photo-legend"><span>Daoze Tang</span><span>2022</span></div></div>{% endif %}
-      </div>
-      <figcaption><div><span class="plate-ref">Fig. 1</span> {{ profile.portrait_caption }}</div></figcaption>
-    </figure>
   </div>
 </section>
+{% if display.marquee.size > 0 %}
+<div class="tapes" aria-hidden="true">
+  {% assign tapeTones = "volt,pink" | split: "," %}{% for tone in tapeTones %}
+  <div class="marquee tape tape-{{ forloop.index }} tone-{{ tone }}{% if forloop.last %} marquee-reverse{% endif %}" style="--speed:{% if forloop.first %}46s{% else %}58s{% endif %}"><div class="marquee-track">{% for copy in (1..2) %}<div class="marquee-set">{% for round in (1..2) %}{% for word in display.marquee %}<span class="marquee-item">{{ word }}<svg class="ico"><use href="#i-spark"></use></svg></span>{% endfor %}{% endfor %}</div>{% endfor %}</div></div>
+  {% endfor %}
+</div>
+{% endif %}

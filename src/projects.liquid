@@ -3,15 +3,16 @@ layout: base.liquid
 title: Projects
 navTitle: Projects
 permalink: /projects/
+fieldSeed: 5.7
 subtitle: >-
   Research and student innovation projects I've led, contributed to, or advised —
   organized by year, with the funding behind each where applicable.
 ---
 {% assign total = 0 %}{% assign funded = 0 %}{% assign groups = projects.groups %}{% for group in groups %}{% assign total = total | plus: group.items.size %}{% for item in group.items %}{% if item.funding and item.funding.size > 0 %}{% assign funded = funded | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
-{% capture summary %}<span>{{ total }} projects</span><span>{{ funded }} funded</span>{% endcapture %}{% include "page-header" %}
+{% capture summary %}<span><b>{{ total }}</b> projects</span><span><b>{{ funded }}</b> funded</span>{% endcapture %}{% include "page-header" %}
 <div class="shell records"><div class="records-main">
-  <div data-project-filter class="filter-bar" hidden><p>Filter by role</p><div class="filters" role="group" aria-label="Filter projects by role">{% assign roles = "All,Advisor,Leader,Member" | split: "," %}{% for role in roles %}<button type="button" data-role-filter="{{ role }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ role }}</button>{% endfor %}</div><span data-filter-note role="status"></span></div>
-  {% for group in groups %}<section class="year-block" id="year-{{ group.year }}"><h2 class="year-title">{{ group.year }}</h2>
-    {% for item in group.items %}<article class="project-entry" data-role="{{ item.role }}"><div class="entry-role">{{ item.role }}</div><div><h3>{{ item.title }}</h3>{% if item.funding %}<ul class="funding">{% for fund in item.funding %}<li>{{ fund }}</li>{% endfor %}</ul>{% endif %}</div></article>{% endfor %}
-  </section>{% endfor %}<p data-project-empty hidden>No projects match this role. Select All to see the full list.</p>
+  <div data-project-filter class="filter-bar" hidden><p class="filter-label">Filter by role</p><div class="segmented" role="group" aria-label="Filter projects by role"><span class="segmented-pill" aria-hidden="true"></span>{% assign roles = "All,Advisor,Leader,Member" | split: "," %}{% for role in roles %}<button type="button" data-role-filter="{{ role }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ role }}</button>{% endfor %}</div><span class="filter-note" data-filter-note role="status"></span></div>
+  {% for group in groups %}<section class="year-block" id="year-{{ group.year }}"><h2 class="year-title" data-reveal><span>{{ group.year }}</span><small>{{ group.items.size }} {% if group.items.size == 1 %}project{% else %}projects{% endif %}</small></h2>
+    <div class="project-list" data-stagger>{% for item in group.items %}{% case item.role %}{% when "Advisor" %}{% assign tone = "violet" %}{% when "Leader" %}{% assign tone = "volt" %}{% else %}{% assign tone = "cyan" %}{% endcase %}<article class="project-entry card spot" data-role="{{ item.role }}" data-reveal><div class="entry-role"><span class="chip chip-fill tone-{{ tone }}">{{ item.role }}</span></div><div class="project-copy"><h3>{{ item.title }}</h3>{% if item.funding %}<ul class="funding">{% for fund in item.funding %}<li><svg class="ico" aria-hidden="true"><use href="#i-spark"></use></svg>{{ fund }}</li>{% endfor %}</ul>{% endif %}</div></article>{% endfor %}</div>
+  </section>{% endfor %}<p class="empty-note" data-project-empty hidden>No projects match this role. Select All to see the full list.</p>
 </div>{% include "year-rail" %}</div>
