@@ -292,10 +292,11 @@
   height: 170px;
   color: var(--c-ink);
   opacity: .92;
+  // Hover speed-up lives in site.js: it eases the playback rate of this
+  // animation, so the star keeps its angle. Changing animation-duration here
+  // would rescale the progress and make the star jump.
   animation: spin 22s linear infinite;
-  transition: transform 1s var(--ease);
 }
-.honors:hover .honors-spark { animation-duration: 4s; }
 .honors-title {
   position: relative;
   max-width: 9ch;

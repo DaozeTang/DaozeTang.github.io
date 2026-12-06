@@ -1,5 +1,5 @@
-/* dztang.net behaviour: theme, navigation drawer, year rail, project filter
-   and copy buttons. Visual effects live in fx.js (the shared Voltage kit). */
+/* dztang.net behaviour: theme, navigation drawer, year rail, project filter,
+   honors spark and copy buttons. Visual effects live in fx.js (the shared Voltage kit). */
 (() => {
   "use strict";
   const root = document.documentElement;
@@ -95,6 +95,27 @@
     filters.hidden = false; root.classList.add("seg-ready"); apply("All");
     window.addEventListener("resize", movePill);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+  }
+
+  /* Honors spark: hovering the card eases the spin from one turn per 22s to
+     one per 4s and back. Only the running animation's playback rate changes,
+     so the star keeps its current angle instead of jumping. */
+  const spark = $(".honors-spark"), honors = spark && spark.closest(".honors");
+  if (honors && spark.getAnimations && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const FAST = 22 / 4;
+    let rate = 1, target = 1, last = 0, frame = 0;
+    const tick = now => {
+      const spin = spark.getAnimations().find(a => a.animationName === "spin");
+      if (!spin) { frame = 0; return; }
+      const dt = last ? Math.min(now - last, 64) : 16; last = now;
+      rate += (target - rate) * (1 - Math.exp(-dt / 260));
+      if (Math.abs(target - rate) < .005) rate = target;
+      if (spin.updatePlaybackRate) spin.updatePlaybackRate(rate); else spin.playbackRate = rate;
+      frame = rate === target ? 0 : requestAnimationFrame(tick);
+    };
+    const ease = to => { target = to; if (!frame) { last = 0; frame = requestAnimationFrame(tick); } };
+    honors.addEventListener("pointerenter", () => ease(FAST));
+    honors.addEventListener("pointerleave", () => ease(1));
   }
 
   /* Copy registration numbers. */

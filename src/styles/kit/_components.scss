@@ -404,7 +404,6 @@ a.chip-fill:hover { color: var(--c-ink, var(--on-volt)); border-color: transpare
     opacity: .9;
   }
 }
-.opening-kicker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(18px, 3vw, 30px); }
 .opening-title {
   font-family: var(--font-display);
   font-size: clamp(2.9rem, 10.5vw, 9.6rem);
