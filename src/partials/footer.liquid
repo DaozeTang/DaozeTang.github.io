@@ -1,9 +1,5 @@
 <footer class="foot" id="site-footer">
   <div class="shell">
-    <div class="foot-cta" data-reveal>
-      <p class="foot-pitch">I’m open to academic <em>collaborations</em>, joint doctoral training and Ph.D. opportunities.</p>
-      <a class="btn btn-volt" href="mailto:{{ profile.email | encodeEmail }}" data-magnetic><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>Get in touch<svg class="ico ico-go" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    </div>
     <a class="foot-word" href="/" aria-label="{{ profile.primary_name }} — home">{{ profile.primary_name }}</a>
     <div class="foot-fine"><span>© 2022–{{ "now" | date: "%Y" }} {{ profile.primary_name }}</span>{% if display.footer_text %}<small class="foot-note">{{ display.footer_text }}</small>{% endif %}<span>Updated {{ "now" | date: "%B %Y" }}</span></div>
   </div>
