@@ -1,6 +1,7 @@
 <footer class="foot" id="site-footer">
-  <div class="shell">
-    <a class="foot-word" href="/" aria-label="{{ profile.primary_name }} — home">{{ profile.primary_name }}</a>
-    <div class="foot-fine"><span>© 2022–{{ "now" | date: "%Y" }} {{ profile.primary_name }}</span>{% if display.footer_text %}<small class="foot-note">{{ display.footer_text }}</small>{% endif %}<span>Updated {{ "now" | date: "%B %Y" }}</span></div>
+  <div class="shell foot-fine">
+    <span>© 2022–{{ "now" | date: "%Y" }} {{ profile.primary_name }}</span>
+    {% if display.footer_text %}<small class="foot-note">{{ display.footer_text }}</small>{% endif %}
+    <span>Updated {{ "now" | date: "%B %Y" }}</span>
   </div>
 </footer>

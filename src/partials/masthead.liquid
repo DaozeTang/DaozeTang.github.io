@@ -1,11 +1,12 @@
 <header class="hdr" id="site-header">
   <div class="hdr-bar">
-    <a class="brand" href="/" aria-label="{{ profile.primary_name }} — home"><svg class="brand-mark" aria-hidden="true"><use href="#i-mark"></use></svg><span data-scramble>{{ profile.navbar_name }}</span></a>
+    <a class="brand" href="/" aria-label="{{ profile.primary_name }} — home"><svg class="brand-mark" aria-hidden="true"><use href="#i-mark"></use></svg><span>{{ profile.navbar_name }}</span></a>
     <nav class="nav" id="site-nav" aria-label="Main navigation">
       {% for item in navigation.pages %}<a href="{{ item.url }}"{% if item.name == navTitle %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
       <a href="{{ profile.blog }}">Blog <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
     </nav>
     <div class="hdr-actions">
+      <button class="icon-btn replay" type="button" aria-label="Replay cursor animation" title="Replay cursor animation" hidden><svg class="ico" aria-hidden="true"><use href="#i-replay"></use></svg></button>
       <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Change theme" hidden><svg class="ico ti ti-light" aria-hidden="true"><use href="#i-sun"></use></svg><svg class="ico ti ti-dark" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="ico ti ti-system" aria-hidden="true"><use href="#i-system"></use></svg></button>
       <button class="icon-btn burger" id="nav-burger" type="button" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg></button>
     </div>

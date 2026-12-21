@@ -1,26 +1,30 @@
 <section class="hero" id="about" aria-labelledby="hero-name">
-  <div class="field" data-field data-field-focus="0.86,0.42,0.14" data-field-energy="0"></div>
   <div class="shell hero-inner">
-    <h1 class="hero-name" id="hero-name"><span class="visually-hidden">{{ profile.primary_name }}</span>{% assign words = profile.primary_name | split: " " %}{% assign li = 0 %}{% for word in words %}<span class="hn-word" aria-hidden="true">{% if forloop.last and forloop.length > 1 %}<svg class="hn-spark" aria-hidden="true"><use href="#i-spark"></use></svg>{% endif %}{% assign letters = word | split: "" %}{% for letter in letters %}<span class="hn-l" style="--l:{{ li }}">{{ letter }}</span>{% assign li = li | plus: 1 %}{% endfor %}</span>{% endfor %}</h1>
-    {% if profile.secondary_name and profile.secondary_name != "" %}<p class="hero-alt">{{ profile.secondary_name }}</p>{% endif %}
     {% if profile.portrait_url %}
-    <figure class="viewer" id="portrait-card" data-tilt="6">
-      <div class="viewer-bar" aria-hidden="true"><span><span class="live-dot"></span>detect.py</span><span>{{ profile.portrait_detections.size }} objects</span></div>
-      <div class="viewer-shot">
+    <figure class="portrait" title="{{ profile.portrait_caption }}">
+      <div class="portrait-shot" data-reveal data-delay="80">
         <img src="{{ profile.portrait_url }}" width="460" height="460" alt="{{ profile.portrait_alt }}" fetchpriority="high">
-        {% for box in profile.portrait_detections %}<span class="bbox tone-{{ box.tone | default: "volt" }}" style="--x:{{ box.box[0] }}%;--y:{{ box.box[1] }}%;--w:{{ box.box[2] }}%;--h:{{ box.box[3] }}%;--b:{{ forloop.index0 }}" aria-hidden="true"><b>{{ box.label }} {{ box.score }}</b></span>{% endfor %}
+        {% for box in profile.portrait_detections %}
+          <span class="bbox tone-{{ box.tone }}" style="--x:{{ box.box[0] }}%;--y:{{ box.box[1] }}%;--w:{{ box.box[2] }}%;--h:{{ box.box[3] }}%" aria-hidden="true">{{ box.score }}</span>
+        {% endfor %}
       </div>
-      <figcaption>{{ profile.portrait_caption }}</figcaption>
+      <span class="pin pin-left" data-reveal data-delay="620" aria-hidden="true"><svg><use href="#i-pointer"></use></svg><b>{{ profile.primary_name | split: ' ' | first }}</b></span>
+      <span class="pin pin-right" data-reveal data-delay="740" aria-hidden="true"><svg><use href="#i-pointer"></use></svg><b>Cat</b></span>
+      <figcaption class="visually-hidden">{{ profile.portrait_caption }}</figcaption>
     </figure>
     {% endif %}
-    <div class="hero-foot">
-      <div class="hero-bio" data-reveal>{{ profile.short_bio }}</div>
-      <nav class="hero-links" aria-label="Contact and research profiles" data-reveal data-stagger>
+    <h1 class="hero-name" id="hero-name" data-reveal="title" data-delay="180">{{ profile.primary_name }}</h1>
+    {% if profile.secondary_name and profile.secondary_name != "" %}<p data-reveal="type">{{ profile.secondary_name }}</p>{% endif %}
+    <div class="hero-bio">{{ profile.short_bio }}</div>
+    <nav class="hero-links" aria-label="Contact and research profiles">
       {% for item in social %}{% assign value = profile[item.key] %}{% if value and value != "" %}
         {% if item.encode %}{% capture href %}mailto:{{ value | encodeEmail }}{% endcapture %}{% else %}{% assign prefix = value | slice: 0, 4 %}{% if prefix == "http" %}{% assign href = value %}{% else %}{% assign href = item.url | replace: "{value}", value %}{% endif %}{% endif %}
-        {% if item.key == "email" %}<a class="btn btn-volt hero-mail" href="{{ href }}" data-magnetic><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>Get in touch<svg class="ico ico-go" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{% else %}<a class="btn btn-ghost btn-s" href="{{ href }}" target="_blank" rel="noopener">{{ item.label }}<svg class="ico ico-out" aria-hidden="true"><use href="#i-external"></use></svg></a>{% endif %}
+        {% if item.key == "email" %}
+          <a class="btn" href="{{ href }}" data-reveal data-delay="940"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>Get in touch</a>
+        {% else %}
+          <a class="btn btn-ghost" href="{{ href }}" target="_blank" rel="noopener" data-reveal data-delay="{{ forloop.index0 | times: 90 | plus: 940 }}">{{ item.label }}<svg class="ico ico-out" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        {% endif %}
       {% endif %}{% endfor %}
-      </nav>
-    </div>
+    </nav>
   </div>
 </section>

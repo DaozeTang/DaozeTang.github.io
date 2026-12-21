@@ -1,4 +1,4 @@
-// Voltage kit check: both sites carry their own copy of the shared design kit
+// Shared kit check: both sites carry their own copy of the shared design kit
 // (tokens, base and component styles, fx.js, icon sprite, mark and fonts) so
 // that neither repository needs the other to build. `check` validates this
 // copy and, when the sibling repository sits next to it, that both copies are
@@ -17,10 +17,11 @@ const KIT = [
   "src/scripts/fx.js",
   "src/partials/kit-sprite.liquid",
   "src/assets/kit/mark.svg",
-  "src/assets/fonts/unbounded-var.woff2",
+  "src/assets/fonts/newsreader.woff2",
+  "src/assets/fonts/newsreader-LICENSE.txt",
   "src/assets/fonts/geist-var.woff2",
   "src/assets/fonts/geist-mono-var.woff2",
-  "src/assets/fonts/instrument-serif-italic.woff2",
+  "src/assets/fonts/newsreader-italic.woff2",
 ];
 
 const mode = process.argv[2] || "check";
@@ -53,4 +54,4 @@ for (const file of KIT) {
     assert(data.equals(fs.readFileSync(other)), file + " differs between the two sites; sync from the intended source with npm run kit:sync");
   }
 }
-console.log("Voltage kit · " + KIT.length + " shared files validated" + (hasSibling ? " and in sync with " + siblingName : ""));
+console.log("Shared kit · " + KIT.length + " shared files validated" + (hasSibling ? " and in sync with " + siblingName : ""));

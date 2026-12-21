@@ -9,7 +9,7 @@ npm install
 npm run serve             # dev server with live reload
 npm run build             # production build into _site/
 npm run citations:refresh # re-resolve publication citation counts
-npm run kit:check         # validate the shared Voltage design kit (also runs before build)
+npm run kit:check         # validate the shared design kit (also runs before build)
 ```
 
 ## Edit
@@ -30,10 +30,10 @@ Paper front matter: `title`, `date`, `venue`, `selected`, optional `highlight`, 
 
 CI runs `npm run citations:refresh` before `npm run build`; a local build uses the existing `src/data/citations.json` cache. Badges render in the HTML without a browser request. The refresh prefers Semantic Scholar for new papers, with OpenAlex (by DOI) as a fallback. Cached counts stay with their source, and `fetchedAt` changes only when a count changes. On pushes to `main` and daily at 06:30 UTC, the deployment workflow verifies that badges rendered for nonzero counts and commits any cache updates.
 
-## Voltage kit
+## Shared design
 
-The homepage and the journal share one design kit: tokens, base and component styles, the effects script (`fx.js`, including the WebGL thermal field), the icon sprite, the `dz` mark and the fonts. Each repository carries its own copy, so neither needs the other to build. `npm run kit:check` validates the kit and, when both repositories sit side by side, confirms the copies are identical; `npm run kit:sync` copies the other site's kit into this one. Layouts and site-specific styles stay in each repository.
+The two sites share typography, icons and a cursor animation that builds elements as they appear. Each repository includes the files it needs to build independently. Run `npm run kit:check` to validate them. With both repositories side by side, `npm run kit:sync` copies the other repository's kit into the current one.
 
-See `DESIGN.md` for visual conventions.
+See `DESIGN.md` for the motion settings and typefaces.
 
 © Daoze Tang · MIT License

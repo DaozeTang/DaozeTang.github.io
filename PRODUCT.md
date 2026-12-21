@@ -16,4 +16,4 @@ The existing biography, education, experience, awards, publications, projects, r
 
 ## Relationship
 
-These are separate Eleventy projects and remain independently deployable. They share the Voltage visual identity — a vivid, kinetic design kit with a live thermal field — with a person-first homepage and a journal whose article pages are optimized for reading.
+These are separate Eleventy projects and remain independently deployable. They share serif typography, hatched margins and a first-visit cursor animation. The homepage introduces Daoze and his work. The journal prioritizes reading and finding technical notes.

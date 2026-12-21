@@ -22,11 +22,11 @@
   margin-bottom: 24px;
   span {
     font-family: var(--font-display);
-    font-size: clamp(3.6rem, 9vw, 7.6rem);
-    font-weight: 900;
-    line-height: .8;
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 480;
+    line-height: 1;
     letter-spacing: -.065em;
-    color: var(--bg-4);
+    color: var(--fg-3);
     transition: color .6s var(--ease);
   }
   small { color: var(--fg-3); font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
@@ -58,14 +58,14 @@
   color: var(--fg-2);
   font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 480;
   letter-spacing: -.02em;
   line-height: 1.2;
   text-decoration: none;
   transition: background-color .3s, color .3s, transform .5s var(--ease);
   small { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--line); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
   &:hover { color: var(--fg); background: var(--line); transform: translateX(-4px); }
-  &[aria-current] { color: var(--bg); background: var(--fg); small { background: var(--volt); color: var(--on-volt); } }
+  &[aria-current] { color: var(--bg); background: var(--fg); small { background: var(--fg); color: var(--bg); } }
 }
 
 // Projects
@@ -89,6 +89,7 @@
   max-width: 100%;
 }
 .filter-label { order: 2; color: var(--fg-3); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 1160px) { .filter-label { display: none; } }
 .filter-note { order: 3; color: var(--fg-2); font-family: var(--font-mono); font-size: 12px; }
 .segmented {
   position: relative;
@@ -105,13 +106,13 @@
     border-radius: 999px;
     color: var(--fg-2);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 480;
     transition: color .35s;
     &:hover { color: var(--fg); }
-    &[aria-pressed='true'] { color: var(--on-volt); }
+    &[aria-pressed='true'] { color: var(--bg); }
   }
 }
-html:not(.seg-ready) .segmented button[aria-pressed='true'] { background: var(--volt); }
+html:not(.seg-ready) .segmented button[aria-pressed='true'] { background: var(--fg); }
 .segmented-pill {
   position: absolute;
   z-index: 0;
@@ -120,11 +121,11 @@ html:not(.seg-ready) .segmented button[aria-pressed='true'] { background: var(--
   height: 40px;
   width: var(--pill-w, 0px);
   border-radius: 999px;
-  background: var(--volt);
+  background: var(--fg);
   transform: translateX(var(--pill-x, 4px)) translateY(var(--pill-y, 0px));
   transition: transform .55s var(--ease), width .55s var(--ease);
 }
-.project-list, .registry-list { display: grid; gap: 12px; }
+.project-list, .registry-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .project-entry {
   display: grid;
   grid-template-columns: 130px minmax(0, 1fr);
@@ -132,7 +133,7 @@ html:not(.seg-ready) .segmented button[aria-pressed='true'] { background: var(--
   padding: clamp(20px, 2.2vw, 28px);
 }
 .entry-role { padding-top: 2px; }
-.project-copy h3 { font-size: clamp(1.05rem, 1.45vw, 1.28rem); font-weight: 600; line-height: 1.38; letter-spacing: -.012em; }
+.project-copy h3 { font-size: clamp(1.05rem, 1.45vw, 1.28rem); font-weight: 480; line-height: 1.38; letter-spacing: -.012em; }
 .funding {
   display: grid;
   gap: 6px;
@@ -149,12 +150,12 @@ html:not(.seg-ready) .segmented button[aria-pressed='true'] { background: var(--
 // Registrations
 .registry-entry {
   padding: clamp(22px, 2.6vw, 34px);
-  h3 { margin: 16px 0 22px; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 620; line-height: 1.3; letter-spacing: -.02em; }
+  h3 { margin: 16px 0 22px; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 480; line-height: 1.3; letter-spacing: -.02em; }
   dl { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 10px; }
-  dl > div { padding: 14px 16px; border-radius: 18px; background: var(--bg-3); }
+  dl > div { padding: 14px 16px; border-radius: 10px; background: var(--bg-3); }
   dt { color: var(--fg-3); font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-  dd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; }
-  code { font-size: 22px; font-weight: 600; letter-spacing: .06em; }
+  dd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-weight: 480; }
+  code { font-size: clamp(14px, 2vw, 20px); overflow-wrap: anywhere; }
 }
 .registry-type { display: flex; flex-wrap: wrap; gap: 6px; }
 .copy-btn {
@@ -167,10 +168,10 @@ html:not(.seg-ready) .segmented button[aria-pressed='true'] { background: var(--
   background: var(--fg);
   color: var(--bg);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 480;
   transition: background-color .3s, color .3s, transform .4s var(--ease-spring);
   .ico { width: 14px; height: 14px; }
-  &:hover { background: var(--volt); color: var(--on-volt); }
+  &:hover { background: var(--fg); color: var(--bg); }
   &:active { transform: scale(.94); }
 }
 @media (max-width: 720px) {
@@ -187,26 +188,14 @@ html:not(.seg-ready) .segmented button[aria-pressed='true'] { background: var(--
   margin-bottom: 22px;
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2.4rem);
-  font-weight: 800;
+  font-weight: 480;
   line-height: 1.05;
   letter-spacing: -.045em;
   small { display: inline-grid; place-items: center; flex: none; min-width: 30px; height: 28px; padding: 0 8px; border-radius: 999px; background: var(--line); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0; }
 }
-.institution-logo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 60px;
-  height: 60px;
-  padding: 8px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 0 0 1px var(--line);
-  img { width: 100%; height: 100%; object-fit: contain; }
-}
 .people {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   gap: 12px;
   list-style: none;
 }
@@ -226,22 +215,22 @@ html:not(.seg-ready) .segmented button[aria-pressed='true'] { background: var(--
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: var(--c);
-  color: var(--c-ink);
+  background: color-mix(in srgb, var(--c) 15%, var(--bg-2));
+  color: var(--c-text);
   font-family: var(--font-display);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 480;
   letter-spacing: -.04em;
   transition: transform .7s var(--ease-spring), border-radius .7s var(--ease);
 }
-.person:hover .initials { transform: rotate(-12deg) scale(1.06); border-radius: 18px; }
+.person:hover .initials { transform: rotate(-12deg) scale(1.06); border-radius: 10px; }
 .person-name {
   display: inline-flex;
   align-items: center;
   gap: .35em;
   color: var(--fg);
   font-size: 17px;
-  font-weight: 650;
+  font-weight: 480;
   text-decoration: none;
   .ico { width: .85em; height: .85em; opacity: .6; }
 }
@@ -251,11 +240,10 @@ a.person-name::after { content: ''; position: absolute; inset: 0; border-radius:
   margin-top: 30px;
   padding: 24px;
   border: 0;
-  background: var(--c);
-  color: var(--c-ink);
-  h2 { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
+  background: color-mix(in srgb, var(--c) 15%, var(--bg-2));
+  color: var(--c-text);
+  h2 { font-family: var(--font-display); font-size: 22px; font-weight: 480; letter-spacing: -.04em; }
   p { margin: 10px 0 18px; font-size: 15px; line-height: 1.55; }
-  .btn { --b-bg: var(--on-volt); --b-fg: var(--volt); --b-hover: #fff; --b-hover-fg: #09090d; }
 }
 
 @media (max-width: 960px) {
@@ -265,4 +253,15 @@ a.person-name::after { content: ''; position: absolute; inset: 0; border-radius:
   .rail nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
   .rail-link { flex: none; padding: 8px 10px 8px 14px; border: 1px solid var(--line); }
   .collaborate { margin-top: 14px; }
+}
+
+@media (max-width: 640px) {
+  .filter-bar { padding: 4px; border-radius: 16px; gap: 4px; }
+
+  .filter-note { padding-left: 10px; }
+  .segmented button { padding: 0 clamp(6px, 2.4vw, 10px); }
+  .registry-entry dl > div { padding: 10px; }
+  .registry-entry dt { letter-spacing: .03em; }
+  .institution-title { gap: 8px; font-size: 21px; }
+  .institution-logo { width: 40px; height: 40px; }
 }

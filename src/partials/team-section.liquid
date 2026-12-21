@@ -1,18 +1,17 @@
 {% assign projectCount = 0 %}{% for group in projects.groups %}{% assign projectCount = projectCount | plus: group.items.size %}{% endfor %}
 <section class="block team" id="team" aria-labelledby="team-title">
   <div class="shell">
-    <div class="team-panel" data-reveal="scale">
-      <div class="field" data-field data-field-seed="7.3" data-field-energy="0.02" data-field-focus="0.15,0.85,0.2" data-field-zoom="1.25"></div>
+    <div class="team-panel">
       <div class="team-copy">
         <span class="sec-idx"><b>04</b>Collective</span>
-        <h2 class="team-title" id="team-title">Our research <em>group</em></h2>
-        <p>{{ team.description }}</p>
-        <a class="btn btn-volt" href="/collaborators/" data-magnetic>Meet my collaborators<svg class="ico ico-go" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <h2 class="team-title" data-reveal="title" id="team-title">Our research <em>group</em></h2>
+        <p data-reveal="type">{{ team.description }}</p>
+        <a data-reveal class="btn btn-volt" href="/collaborators/">Meet my collaborators<svg class="ico ico-go" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </div>
       <dl class="team-stats">
-        <div><dt>Members</dt><dd><span data-count="{{ team.member_count }}">{{ team.member_count }}</span><sup>+</sup></dd></div>
-        <div><dt>Projects</dt><dd><span data-count="{{ projectCount }}">{{ projectCount }}</span></dd></div>
-        <div><dt>Total funding</dt><dd><sup>¥</sup><span data-count="{{ team.total_funding | divided_by: 1000 }}">{{ team.total_funding | divided_by: 1000 }}</span><sub>k</sub></dd></div>
+        <div data-reveal><dt>Members</dt><dd><span data-count="{{ team.member_count }}">{{ team.member_count }}</span><sup>+</sup></dd></div>
+        <div data-reveal><dt>Projects</dt><dd><span data-count="{{ projectCount }}">{{ projectCount }}</span></dd></div>
+        <div data-reveal><dt>Total funding</dt><dd><sup>¥</sup><span data-count="{{ team.total_funding | divided_by: 1000 }}">{{ team.total_funding | divided_by: 1000 }}</span><sub>k</sub></dd></div>
       </dl>
     </div>
   </div>
